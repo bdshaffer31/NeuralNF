@@ -1,13 +1,9 @@
 from __future__ import annotations
-import os, sys, glob, time
+import os, glob, time
 from typing import Dict, List
 
 import numpy as np
 import torch
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
 
 from fem_core import Geom, normalize, normalize_mesh, MeshTri
 from nav_core import ConductivityNet, solve_pde, neg_log_transform, train_step

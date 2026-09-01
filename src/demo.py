@@ -7,23 +7,18 @@ Outputs written to --out (default results/demo/):
   training_curve.png, <name>_phi.png, <name>_paths.png, metrics.txt
 """
 from __future__ import annotations
-import os, sys, argparse
+import os, argparse
 import numpy as np
 import torch
 import matplotlib.pyplot as plt
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
 
 from utils import (
     load_geoms, train_certain_full, eval_model_certain,
     eval_geoms, aggregate_metrics, save_results_txt, rollout_single,
 )
 
-_GEOM_ROOT    = os.path.join(HERE, "..", "geometries")
-DEFAULT_TRAIN = os.path.join(_GEOM_ROOT, "HouseExpo_meshes")
-DEFAULT_OUT   = os.path.join(HERE, "..", "results", "demo")
+DEFAULT_TRAIN = os.path.join("geometries", "HouseExpo_meshes")
+DEFAULT_OUT   = os.path.join("results", "demo")
 
 
 # ── Plotting helpers ──────────────────────────────────────────────────────────

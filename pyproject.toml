@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuralnf"
+version = "0.1.0"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = []
+py-modules = ["fem_core", "nav_core", "solver", "utils"]
